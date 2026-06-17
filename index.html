@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarDesk — The PhD Research Command Center</title>
+  <meta name="description" content="A free, local-first command center for PhD students in any discipline: track papers, deadlines, and writing progress — all in your browser, no signup, your data never leaves your device." />
+  <meta name="theme-color" content="#0f1117" />
+  <meta property="og:title" content="ScholarDesk — The PhD Research Command Center" />
+  <meta property="og:description" content="Track papers, deadlines, and writing progress. Local-first, private, free, for any discipline." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://aashishbharti04.github.io/scholardesk/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark">📚</span>
+        <span class="brand-name">Scholar<span class="brand-accent">Desk</span></span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-item active" data-route="dashboard"><span class="ni-ic">📊</span> Dashboard</button>
+        <button class="nav-item" data-route="library"><span class="ni-ic">📖</span> Library</button>
+        <button class="nav-item" data-route="deadlines"><span class="ni-ic">⏰</span> Deadlines</button>
+        <button class="nav-item" data-route="writing"><span class="ni-ic">✍️</span> Writing</button>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="ghost-btn" id="btn-export" title="Export your data as JSON">⬇️ Export</button>
+        <button class="ghost-btn" id="btn-import" title="Import data from JSON">⬆️ Import</button>
+        <input type="file" id="import-file" accept="application/json" hidden />
+        <button class="ghost-btn" id="btn-theme" title="Toggle theme">🌙 Theme</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="btn-menu" aria-label="Toggle menu">☰</button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <button class="btn btn-primary" id="btn-primary-action">+ Add</button>
+      </header>
+
+      <main class="view" id="view" tabindex="-1"><!-- rendered by JS --></main>
+
+      <footer class="footer" id="footer"></footer>
+    </div>
+  </div>
+
+  <!-- Modal host -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Title</h2>
+        <button class="icon-btn" id="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast host -->
+  <div class="toast-host" id="toast-host" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
